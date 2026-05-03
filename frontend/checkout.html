@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | AURELIA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-white);
+            padding: 3rem;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .checkout-summary {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(10,10,10,0.1);
+            padding-bottom: 2rem;
+        }
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-family: var(--font-serif);
+        }
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-family: var(--font-serif);
+            color: var(--color-gold);
+            margin-top: 1rem;
+        }
+        .loader {
+            display: none;
+            border: 4px solid rgba(197, 160, 89, 0.3);
+            border-top: 4px solid var(--color-gold);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="scrolled">
+        <a href="index.html" class="logo">Aurelia</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="about.html">Brand Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" style="visibility:hidden;">
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <div class="checkout-container fade-in">
+            <h1 class="section-title" style="margin-bottom:2rem;">Secure Checkout</h1>
+            
+            <div class="checkout-summary" id="checkout-summary">
+                <!-- Items injected here -->
+            </div>
+            
+            <div style="text-align:center;" id="payment-section">
+                <div class="loader" id="payment-loader"></div>
+                <p id="payment-status" style="margin-bottom:1rem; display:none; color:green; font-family:var(--font-serif); font-size:1.2rem;"></p>
+                <button class="btn btn-solid" style="width:100%; padding:1.2rem; font-size:1rem;" onclick="processPayment()">Complete Purchase</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AURELIA Luxury Fashion. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Include base logic but override what we don't need -->
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCheckout();
+        });
+
+        function renderCheckout() {
+            const summaryContainer = document.getElementById('checkout-summary');
+            if (cart.length === 0) {
+                summaryContainer.innerHTML = '<p style="text-align:center;">Your selection is empty.</p>';
+                document.getElementById('payment-section').style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <div class="checkout-item">
+                        <span>${item.name} (x${item.quantity})</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="checkout-total">
+                    <span>Total</span>
+                    <span>$${total.toFixed(2)}</span>
+                </div>
+            `;
+            summaryContainer.innerHTML = html;
+        }
+
+        async function processPayment() {
+            const btn = document.querySelector('#payment-section button');
+            const loader = document.getElementById('payment-loader');
+            const statusText = document.getElementById('payment-status');
+
+            if (cart.length === 0) return;
+
+            btn.style.display = 'none';
+            loader.style.display = 'block';
+            statusText.style.display = 'none';
+
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Format cart for API
+            const apiCart = cart.map(item => ({ id: item.id, quantity: item.quantity }));
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/process-payment`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cart: apiCart, total_amount: totalAmount })
+                });
+                
+                const data = await response.json();
+                
+                loader.style.display = 'none';
+                statusText.style.display = 'block';
+                statusText.textContent = data.message;
+                
+                // Clear cart on success
+                cart = [];
+                saveCart();
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 3000);
+
+            } catch (error) {
+                loader.style.display = 'none';
+                btn.style.display = 'block';
+                alert('Payment processing failed. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

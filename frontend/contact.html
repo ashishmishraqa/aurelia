@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | AURELIA</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="scrolled">
+        <a href="index.html" class="logo">Aurelia</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="about.html">Brand Story</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <h1 class="section-title fade-in">Private Inquiry</h1>
+        
+        <div class="contact-layout fade-in">
+            <div class="contact-info">
+                <h2>Our Atelier</h2>
+                <p>We welcome clients by appointment only.</p>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--color-gold); width:20px;"></i> Via Montenapoleone, 14, 20121 Milano MI, Italy</p>
+                <p><i class="fas fa-envelope" style="color:var(--color-gold); width:20px;"></i> concierge@aurelia.com</p>
+                <p><i class="fas fa-phone" style="color:var(--color-gold); width:20px;"></i> +39 02 1234 5678</p>
+            </div>
+            
+            <div class="contact-form">
+                <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" class="form-control" rows="6" placeholder="Your Message or Inquiry..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-solid" style="width:100%;">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AURELIA Luxury Fashion. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="overlay"></div>
+    <div class="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Selection</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-solid" style="display:block; text-align:center;">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat UI -->
+    <div class="chat-fab" onclick="toggleChat()"><i class="fas fa-comment-alt"></i></div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>Aurelia Concierge</span>
+            <button onclick="toggleChat()" style="background:none;border:none;color:var(--color-gold);cursor:pointer;font-size:1.2rem;">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg bot">Welcome to Aurelia. I am your personal concierge. How may I assist you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Inquire about materials, pricing..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

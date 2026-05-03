@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Story | AURELIA</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="scrolled">
+        <a href="index.html" class="logo">Aurelia</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="about.html" class="active">Brand Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <div class="page-container">
+        <h1 class="section-title fade-in">The Aurelia Story</h1>
+        
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem;" class="fade-in">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1fac0840c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Atelier" style="width: 100%; height: 400px; object-fit: cover; margin-bottom: 2rem;">
+            <p style="margin-bottom: 1.5rem; font-family: var(--font-serif); font-size: 1.5rem; color: var(--color-gold);">Founded in Milan, 2026. A vision of uncompromised elegance.</p>
+            <p style="margin-bottom: 1.5rem;">Aurelia was born from a singular desire: to bridge the gap between traditional haute couture craftsmanship and modern, minimalist aesthetics. Every thread, every fold, and every silhouette is meticulously engineered to augment the wearer's natural aura.</p>
+            <p>Our artisans employ techniques passed down through generations, utilizing only ethically sourced, premium materials. The result is a collection that transcends seasonal trends, offering timeless pieces that stand as testaments to refined luxury.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AURELIA Luxury Fashion. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Cart Drawer & Chat components reuse the same structure -->
+    <div class="overlay"></div>
+    <div class="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Selection</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-solid" style="display:block; text-align:center;">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat UI -->
+    <div class="chat-fab" onclick="toggleChat()"><i class="fas fa-comment-alt"></i></div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>Aurelia Concierge</span>
+            <button onclick="toggleChat()" style="background:none;border:none;color:var(--color-gold);cursor:pointer;font-size:1.2rem;">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg bot">Welcome to Aurelia. I am your personal concierge. How may I assist you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Inquire about materials, pricing..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

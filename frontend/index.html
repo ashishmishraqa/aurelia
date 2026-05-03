@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Luxury Fashion</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">Aurelia</a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Shop</a></li>
+                <li><a href="about.html">Brand Story</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>ELEVATE YOUR AURA</h1>
+            <p>Discover the pinnacle of bespoke luxury and refined aesthetics.</p>
+            <a href="#collection" class="btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <div class="page-container" id="collection">
+        <h2 class="section-title fade-in">The Obsidian Collection</h2>
+        <div class="products-grid" id="products-container">
+            <!-- Products will be injected here via JS -->
+            <p style="text-align:center; width:100%;">Loading collection...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AURELIA Luxury Fashion. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="overlay"></div>
+    <div class="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Selection</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Items injected via JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-amount">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-solid" style="display:block; text-align:center;">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat UI -->
+    <div class="chat-fab" onclick="toggleChat()">
+        <i class="fas fa-comment-alt"></i>
+    </div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>Aurelia Concierge</span>
+            <button onclick="toggleChat()" style="background:none;border:none;color:var(--color-gold);cursor:pointer;font-size:1.2rem;">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg bot">Welcome to Aurelia. I am your personal concierge. How may I assist you today?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Inquire about materials, pricing..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Fetch products specifically for index.html
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch(`${API_BASE_URL}/products`);
+                const products = await response.json();
+                
+                const container = document.getElementById('products-container');
+                container.innerHTML = '';
+                
+                products.forEach(product => {
+                    const el = document.createElement('div');
+                    el.className = 'product-card fade-in';
+                    el.innerHTML = `
+                        <img src="${product.image_url}" alt="${product.name}" class="product-image">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                        <button class="btn btn-solid" style="padding:0.5rem 1.5rem;font-size:0.7rem;" onclick='addToCart(${JSON.stringify(product)})'>Add to Cart</button>
+                    `;
+                    container.appendChild(el);
+                    // Re-init observer for new elements
+                    observer.observe(el);
+                });
+            } catch (error) {
+                document.getElementById('products-container').innerHTML = '<p style="text-align:center;color:red;">Failed to load the collection. Please ensure the concierge server is running.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
